@@ -285,6 +285,22 @@
   .soldout{display:inline-block;background:var(--brand-cream);color:var(--green);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
   .soldline{font-size:14px;color:var(--green);font-weight:500;margin:-12px 0 20px}
   .soldout-sm{font-size:10px;letter-spacing:.03em;padding:4px 10px;margin-bottom:10px;white-space:nowrap}
+  /* Holidays 2026 */
+  .hols{background:var(--rust);color:#f5eee7}
+  .hols-inner{max-width:1120px;margin:0 auto;padding:56px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+  @media (max-width:760px){ .hols-inner{grid-template-columns:1fr;padding:40px 20px;gap:24px} }
+  .hols img{width:100%;border-radius:16px;display:block}
+  .hols .eyebrow{color:#dcc7b7}
+  .hols h2{font-family:'Josefin Sans',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:6px 0 14px}
+  .hols p{margin-bottom:14px;opacity:.95}
+  .hols-hours{list-style:none;margin:4px 0 18px;padding:0}
+  .hols-hours li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(245,238,231,.25)}
+  .hols-hours li:last-child{border-bottom:1px solid rgba(245,238,231,.25)}
+  .hols-hours b{font-weight:500;white-space:nowrap}
+  .hols-hours li.hi{font-size:17px}
+  .hols-hours li.hi b{font-weight:600}
+  .hols .pill{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#f5eee7;color:var(--rust);border-radius:999px;padding:3px 9px;margin-right:10px;vertical-align:2px}
+  .hols .btn{background:#f5eee7;color:var(--rust)}
 </style>
 </head>
 <body>
@@ -313,6 +329,26 @@
     </div>
   </div>
 </section>
+
+<!-- HOLIDAYS 2026: remove after 6 Jan -->
+<section class="hols" id="holidays">
+  <div class="hols-inner">
+    <img src="img/team-holidays.jpg" alt="The Botellon team" loading="eager">
+    <div>
+      <div class="eyebrow">From the Botellon team</div>
+      <h2>Thank you &amp; Happy Holidays</h2>
+      <p>Thank you for dining with us, celebrating with us and making Botellon feel like home this year. We're trading as normal right up to Christmas Eve, then taking a little break and can't wait to see you in the new year.</p>
+      <ul class="hols-hours">
+        <li class="hi"><span><em class="pill">Extra day</em>Tue 22 Dec</span><b>Open 4pm</b></li>
+        <li class="hi"><span>Christmas Eve · 24 Dec</span><b>Open 4pm – 8pm</b></li>
+        <li><span>Closed</span><b>25 Dec – 5 Jan</b></li>
+        <li><span>Back from</span><b>Wed 6 Jan</b></li>
+      </ul>
+      <a class="btn" data-book href="#" target="_blank" rel="noopener">Book before the break</a>
+    </div>
+  </div>
+</section>
+<!-- /HOLIDAYS 2026 -->
 
 <div class="strip">
   <div class="strip-inner">
@@ -537,6 +573,7 @@
           <tr><td>Wed – Fri</td><td>4pm – 9.30pm</td></tr>
           <tr><td>Sat – Sun</td><td>12pm – 9.45pm</td></tr>
         </table>
+        <p class="small" id="holsNote" style="margin-top:12px"><b>Holidays:</b> extra day open Tuesday 22 Dec, open Christmas Eve, then closed 25 Dec – 5 Jan. Back Wednesday 6 Jan.</p>
         <p class="small" style="margin-top:12px">Kitchen closes 8.30pm, and between 3–4pm on weekends. On Sundays the kitchen may close earlier, so call ahead if you're coming after 7pm.</p>
       </div>
       <div class="vcard">
@@ -612,6 +649,7 @@
 <script>
 const BOOK = "https://bookings.nowbookit.com/?accountid=f32cbba6-8374-4b99-8ff5-5fff6ad88680&venueid=4791&theme=light&colors=hex%2Ce51c23";
 document.querySelectorAll('#bookTop,#bookHero,#bookFoot,[data-book]').forEach(a => a.href = BOOK);
+if (new Date() >= new Date('2027-01-06T00:00:00+10:00')) ['holidays','holsNote'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
 
 /* ---------- MENU DATA ----------
    Add photos later: give any dish  photos: ["file1.jpg","file2.jpg","file3.jpg"]
